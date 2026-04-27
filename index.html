@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HR Veg Organic</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green-50:#f0fdf4;--green-100:#dcfce7;--green-200:#bbf7d0;--green-400:#4ade80;
+  --green-500:#22c55e;--green-600:#16a34a;--green-700:#15803d;--green-800:#166534;--green-900:#14532d;
+  --amber-400:#fbbf24;--amber-500:#f59e0b;--amber-600:#d97706;
+  --gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;
+  --gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;
+  --gray-800:#1f2937;--gray-900:#111827;
+  --red-400:#f87171;--red-500:#ef4444;--red-600:#dc2626;
+  --white:#ffffff;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.06);
+  --shadow:0 4px 16px rgba(0,0,0,.08);
+  --shadow-md:0 8px 32px rgba(0,0,0,.12);
+  --shadow-lg:0 16px 48px rgba(0,0,0,.16);
+  --radius-sm:8px;--radius:12px;--radius-lg:16px;--radius-xl:24px;
+  --transition:all .2s cubic-bezier(.4,0,.2,1);
+}
+body{font-family:'DM Sans',sans-serif;background:var(--gray-50);color:var(--gray-800);min-height:100vh;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Playfair Display',serif}
+button{cursor:pointer;font-family:'DM Sans',sans-serif;border:none;outline:none}
+input{font-family:'DM Sans',sans-serif}
+a{text-decoration:none;color:inherit}
+img{max-width:100%}
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--gray-100)}
+::-webkit-scrollbar-thumb{background:var(--green-400);border-radius:3px}
+
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--gray-200);transition:var(--transition)}
+.nav-inner{max-width:1280px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:64px;gap:1rem}
+.logo{display:flex;align-items:center;gap:.5rem;font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:800;color:var(--green-700);white-space:nowrap}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--green-500),var(--green-700));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.nav-links{display:flex;align-items:center;gap:.25rem}
+.nav-link{padding:.5rem .875rem;border-radius:var(--radius-sm);font-size:.9rem;font-weight:500;color:var(--gray-600);cursor:pointer;transition:var(--transition);white-space:nowrap}
+.nav-link:hover,.nav-link.active{background:var(--green-50);color:var(--green-700)}
+.nav-actions{display:flex;align-items:center;gap:.5rem}
+.cart-btn{position:relative;width:40px;height:40px;border-radius:var(--radius-sm);background:var(--gray-100);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition);border:none}
+.cart-btn:hover{background:var(--green-100)}
+.cart-badge{position:absolute;top:-4px;right:-4px;background:var(--red-500);color:white;font-size:10px;font-weight:700;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid white}
+.btn-login{padding:.5rem 1.25rem;background:var(--green-600);color:white;border-radius:var(--radius-sm);font-size:.875rem;font-weight:600;cursor:pointer;transition:var(--transition);white-space:nowrap}
+.btn-login:hover{background:var(--green-700);transform:translateY(-1px);box-shadow:var(--shadow)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;border-radius:var(--radius-sm)}
+.hamburger span{display:block;width:22px;height:2px;background:var(--gray-700);border-radius:2px;transition:var(--transition)}
+.mobile-menu{display:none;position:fixed;top:64px;left:0;right:0;background:white;border-bottom:1px solid var(--gray-200);padding:1rem 1.5rem;flex-direction:column;gap:.5rem;z-index:999;box-shadow:var(--shadow-md)}
+.mobile-menu.open{display:flex}
+.mobile-link{padding:.75rem 1rem;border-radius:var(--radius);font-size:.95rem;font-weight:500;color:var(--gray-700);cursor:pointer;transition:var(--transition)}
+.mobile-link:hover{background:var(--green-50);color:var(--green-700)}
+
+/* MAIN LAYOUT */
+.page-wrapper{padding-top:64px;min-height:100vh}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#052e16 0%,#14532d 40%,#166534 70%,#15803d 100%);position:relative;overflow:hidden;min-height:580px;display:flex;align-items:center}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.hero-inner{max-width:1280px;margin:0 auto;padding:4rem 1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;width:100%}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:var(--green-200);font-size:.8rem;font-weight:600;padding:.375rem .875rem;border-radius:100px;margin-bottom:1.5rem;letter-spacing:.05em;text-transform:uppercase}
+.hero-title{font-size:clamp(2.5rem,5vw,3.75rem);font-weight:800;color:white;line-height:1.15;margin-bottom:1.25rem}
+.hero-title span{color:var(--green-400)}
+.hero-sub{font-size:1.05rem;color:rgba(255,255,255,.7);line-height:1.7;margin-bottom:2rem;max-width:480px}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{padding:.875rem 2rem;background:var(--green-400);color:var(--green-900);font-weight:700;font-size:1rem;border-radius:var(--radius);cursor:pointer;transition:var(--transition);display:inline-flex;align-items:center;gap:.5rem}
+.btn-primary:hover{background:white;transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.btn-outline{padding:.875rem 2rem;background:transparent;color:white;font-weight:600;font-size:1rem;border-radius:var(--radius);cursor:pointer;transition:var(--transition);border:1.5px solid rgba(255,255,255,.3)}
+.btn-outline:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.6)}
+.hero-stats{display:flex;gap:2rem;margin-top:2.5rem;flex-wrap:wrap}
+.hero-stat{text-align:center}
+.hero-stat-num{font-size:1.75rem;font-weight:800;color:var(--green-400)}
+.hero-stat-label{font-size:.8rem;color:rgba(255,255,255,.6);margin-top:.125rem}
+.hero-visual{display:flex;justify-content:center;position:relative}
+.hero-cards-stack{position:relative;width:340px;height:380px}
+.hero-card-float{position:absolute;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px);border-radius:var(--radius-lg);padding:1rem;display:flex;align-items:center;gap:.75rem;animation:floatCard 3s ease-in-out infinite}
+.hero-card-1{top:0;left:0;right:0;animation-delay:0s}
+.hero-card-2{top:90px;right:-20px;width:200px;animation-delay:.5s}
+.hero-card-3{bottom:60px;left:-10px;width:220px;animation-delay:1s}
+.hero-card-4{bottom:0;right:0;width:180px;animation-delay:1.5s}
+@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hc-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.hc-text p{font-size:.75rem;color:rgba(255,255,255,.6);margin-bottom:.125rem}
+.hc-text b{font-size:.9rem;color:white;font-weight:600}
+.hc-price{font-size:.85rem;color:var(--green-400);font-weight:700;margin-left:auto;white-space:nowrap}
+
+/* FEATURES STRIP */
+.features-strip{background:white;border-bottom:1px solid var(--gray-100)}
+.features-inner{max-width:1280px;margin:0 auto;padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:center;gap:3rem;flex-wrap:wrap}
+.feature-item{display:flex;align-items:center;gap:.625rem;color:var(--gray-600);font-size:.875rem;font-weight:500}
+.feature-icon{font-size:1.1rem}
+
+/* SECTION */
+.section{padding:4rem 0}
+.section-inner{max-width:1280px;margin:0 auto;padding:0 1.5rem}
+.section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem}
+.section-title{font-size:clamp(1.75rem,3vw,2.25rem);color:var(--gray-900)}
+.section-sub{font-size:.95rem;color:var(--gray-500);margin-top:.375rem}
+.section-tag{display:inline-flex;align-items:center;gap:.375rem;background:var(--green-50);color:var(--green-700);font-size:.75rem;font-weight:700;padding:.25rem .75rem;border-radius:100px;margin-bottom:.75rem;text-transform:uppercase;letter-spacing:.06em}
+.view-all{font-size:.875rem;color:var(--green-600);font-weight:600;cursor:pointer;display:flex;align-items:center;gap:.25rem;transition:var(--transition)}
+.view-all:hover{color:var(--green-800)}
+
+/* CATEGORIES */
+.categories-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:.875rem;margin-bottom:3rem}
+.cat-card{background:white;border-radius:var(--radius-lg);padding:1.25rem 1rem;text-align:center;cursor:pointer;transition:var(--transition);border:1.5px solid transparent;box-shadow:var(--shadow-sm)}
+.cat-card:hover,.cat-card.active{border-color:var(--green-500);background:var(--green-50);transform:translateY(-2px);box-shadow:var(--shadow)}
+.cat-icon{font-size:2rem;margin-bottom:.5rem}
+.cat-name{font-size:.8rem;font-weight:600;color:var(--gray-700)}
+
+/* PRODUCTS GRID */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.25rem}
+.product-card{background:white;border-radius:var(--radius-lg);overflow:hidden;transition:var(--transition);box-shadow:var(--shadow-sm);border:1px solid var(--gray-100);position:relative}
+.product-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--green-200)}
+.product-badge{position:absolute;top:.75rem;left:.75rem;background:var(--green-600);color:white;font-size:.7rem;font-weight:700;padding:.2rem .6rem;border-radius:100px;letter-spacing:.04em}
+.product-badge.sale{background:var(--red-500)}
+.product-badge.new{background:var(--amber-500)}
+.product-img-wrap{aspect-ratio:1;background:var(--gray-50);display:flex;align-items:center;justify-content:center;font-size:5rem;position:relative;overflow:hidden}
+.product-wishlist{position:absolute;top:.5rem;right:.5rem;width:32px;height:32px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;box-shadow:var(--shadow-sm);border:1px solid var(--gray-200);transition:var(--transition);opacity:0}
+.product-card:hover .product-wishlist{opacity:1}
+.product-info{padding:1rem}
+.product-tag{font-size:.7rem;color:var(--green-600);font-weight:600;background:var(--green-50);padding:.15rem .5rem;border-radius:100px;display:inline-block;margin-bottom:.375rem}
+.product-name{font-size:.95rem;font-weight:600;color:var(--gray-800);margin-bottom:.25rem;line-height:1.3}
+.product-weight{font-size:.775rem;color:var(--gray-400);margin-bottom:.625rem}
+.product-footer{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.product-price{font-size:1.1rem;font-weight:700;color:var(--green-700)}
+.product-price span{font-size:.75rem;font-weight:400;color:var(--gray-400);text-decoration:line-through;margin-left:.25rem}
+.btn-add{display:flex;align-items:center;gap:.375rem;background:var(--green-600);color:white;font-size:.8rem;font-weight:600;padding:.5rem .875rem;border-radius:var(--radius-sm);cursor:pointer;transition:var(--transition);white-space:nowrap}
+.btn-add:hover{background:var(--green-700);transform:scale(1.03)}
+.qty-control{display:flex;align-items:center;gap:.25rem;background:var(--green-50);border-radius:var(--radius-sm);padding:.25rem}
+.qty-btn{width:26px;height:26px;border-radius:6px;background:var(--green-600);color:white;font-size:1rem;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition);flex-shrink:0}
+.qty-btn:hover{background:var(--green-700)}
+.qty-num{font-size:.875rem;font-weight:700;color:var(--green-800);min-width:20px;text-align:center}
+
+/* CART DRAWER */
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:2000;opacity:0;pointer-events:none;transition:opacity .3s}
+.drawer-overlay.open{opacity:1;pointer-events:all}
+.cart-drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);background:white;z-index:2001;transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:var(--shadow-lg)}
+.cart-drawer.open{transform:translateX(0)}
+.drawer-header{padding:1.25rem 1.5rem;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.drawer-title{font-size:1.125rem;font-weight:700;color:var(--gray-900)}
+.drawer-close{width:36px;height:36px;border-radius:var(--radius-sm);background:var(--gray-100);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.1rem;transition:var(--transition)}
+.drawer-close:hover{background:var(--red-500);color:white}
+.drawer-body{flex:1;overflow-y:auto;padding:1rem 1.5rem}
+.cart-item{display:flex;align-items:center;gap:.875rem;padding:1rem 0;border-bottom:1px solid var(--gray-100)}
+.ci-icon{width:56px;height:56px;background:var(--gray-50);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:1.75rem;flex-shrink:0;border:1px solid var(--gray-100)}
+.ci-info{flex:1;min-width:0}
+.ci-name{font-size:.875rem;font-weight:600;color:var(--gray-800);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci-price{font-size:.8rem;color:var(--gray-500);margin-top:.125rem}
+.ci-actions{display:flex;align-items:center;gap:.5rem}
+.ci-remove{width:28px;height:28px;border-radius:6px;background:var(--gray-100);color:var(--red-500);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.875rem;transition:var(--transition)}
+.ci-remove:hover{background:var(--red-500);color:white}
+.drawer-footer{padding:1.25rem 1.5rem;border-top:1px solid var(--gray-100);flex-shrink:0}
+.subtotal-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:.625rem}
+.subtotal-label{font-size:.875rem;color:var(--gray-500)}
+.subtotal-val{font-size:.875rem;font-weight:600;color:var(--gray-700)}
+.total-row{display:flex;justify-content:space-between;align-items:center;padding:1rem 0;border-top:1.5px dashed var(--gray-200);border-bottom:1.5px dashed var(--gray-200);margin:.625rem 0}
+.total-label{font-size:1rem;font-weight:700;color:var(--gray-900)}
+.total-val{font-size:1.25rem;font-weight:800;color:var(--green-700)}
+.btn-checkout{width:100%;padding:1rem;background:linear-gradient(135deg,var(--green-600),var(--green-700));color:white;font-size:1rem;font-weight:700;border-radius:var(--radius);cursor:pointer;transition:var(--transition);margin-top:1rem;display:flex;align-items:center;justify-content:center;gap:.5rem}
+.btn-checkout:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(22,163,74,.35)}
+.empty-cart{text-align:center;padding:3rem 1rem}
+.empty-cart-icon{font-size:4rem;margin-bottom:1rem;opacity:.4}
+.empty-cart h3{color:var(--gray-600);margin-bottom:.5rem}
+.empty-cart p{font-size:.875rem;color:var(--gray-400)}
+
+/* ABOUT */
+.about-hero{background:linear-gradient(135deg,var(--green-50),var(--green-100));padding:4rem 0}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;max-width:1280px;margin:0 auto;padding:0 1.5rem}
+.about-badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--green-100);color:var(--green-800);font-size:.75rem;font-weight:700;padding:.375rem .875rem;border-radius:100px;margin-bottom:1rem;text-transform:uppercase;letter-spacing:.06em}
+.about-title{font-size:clamp(1.75rem,3vw,2.5rem);color:var(--gray-900);margin-bottom:1.25rem;line-height:1.25}
+.about-text{font-size:.95rem;color:var(--gray-600);line-height:1.75;margin-bottom:1rem}
+.about-visual{display:flex;justify-content:center}
+.about-img-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;max-width:320px}
+.about-img-card{background:white;border-radius:var(--radius-lg);padding:1.5rem;text-align:center;box-shadow:var(--shadow);border:1px solid var(--gray-100)}
+.about-img-icon{font-size:2.5rem;margin-bottom:.75rem}
+.about-img-title{font-size:.875rem;font-weight:700;color:var(--gray-800);margin-bottom:.25rem}
+.about-img-sub{font-size:.75rem;color:var(--gray-500)}
+.values-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem;margin-top:2rem}
+.value-card{background:white;border-radius:var(--radius-lg);padding:1.75rem;box-shadow:var(--shadow-sm);border:1px solid var(--gray-100);transition:var(--transition)}
+.value-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--green-200)}
+.value-icon-wrap{width:52px;height:52px;background:var(--green-50);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1rem}
+.value-title{font-size:1rem;font-weight:700;color:var(--gray-900);margin-bottom:.5rem}
+.value-text{font-size:.875rem;color:var(--gray-500);line-height:1.65}
+.team-section{background:var(--green-900);padding:4rem 0;margin-top:4rem}
+.team-inner{max-width:1280px;margin:0 auto;padding:0 1.5rem;text-align:center}
+.team-title{color:white;margin-bottom:.75rem}
+.team-sub{color:rgba(255,255,255,.6);font-size:.95rem;margin-bottom:2.5rem}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1.25rem}
+.team-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius-lg);padding:1.5rem 1rem;text-align:center;transition:var(--transition)}
+.team-card:hover{background:rgba(255,255,255,.14);transform:translateY(-3px)}
+.team-avatar{width:64px;height:64px;border-radius:50%;background:var(--green-600);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto .875rem;border:3px solid rgba(255,255,255,.2)}
+.team-name{font-size:.9rem;font-weight:600;color:white;margin-bottom:.25rem}
+.team-role{font-size:.775rem;color:rgba(255,255,255,.5)}
+
+/* DASHBOARD */
+.dash-header{background:linear-gradient(135deg,var(--green-700),var(--green-900));padding:3rem 0 4rem;color:white}
+.dash-header-inner{max-width:1280px;margin:0 auto;padding:0 1.5rem}
+.dash-greeting{font-size:.9rem;color:rgba(255,255,255,.7);margin-bottom:.375rem}
+.dash-title{font-size:2rem;color:white;margin-bottom:.25rem}
+.dash-date{font-size:.85rem;color:rgba(255,255,255,.5)}
+.dash-body{max-width:1280px;margin:-2.5rem auto 0;padding:0 1.5rem 3rem}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.25rem;margin-bottom:2rem}
+.stat-card{background:white;border-radius:var(--radius-lg);padding:1.5rem;box-shadow:var(--shadow);border:1px solid var(--gray-100);display:flex;align-items:center;gap:1rem;transition:var(--transition)}
+.stat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.stat-icon{width:52px;height:52px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.stat-info{flex:1}
+.stat-label{font-size:.775rem;color:var(--gray-400);font-weight:500;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.25rem}
+.stat-value{font-size:1.625rem;font-weight:800;color:var(--gray-900)}
+.stat-change{font-size:.75rem;font-weight:600;display:flex;align-items:center;gap:.25rem}
+.stat-change.up{color:var(--green-600)}
+.stat-change.down{color:var(--red-500)}
+.dash-grid{display:grid;grid-template-columns:2fr 1fr;gap:1.5rem;margin-top:0}
+.dash-card{background:white;border-radius:var(--radius-lg);padding:1.5rem;box-shadow:var(--shadow-sm);border:1px solid var(--gray-100)}
+.dash-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem}
+.dash-card-title{font-size:1rem;font-weight:700;color:var(--gray-900)}
+.dash-card-action{font-size:.8rem;color:var(--green-600);font-weight:600;cursor:pointer}
+.order-item{display:flex;align-items:center;gap:.875rem;padding:.875rem 0;border-bottom:1px solid var(--gray-50)}
+.order-icon{width:40px;height:40px;border-radius:var(--radius-sm);background:var(--gray-50);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.order-info{flex:1}
+.order-name{font-size:.875rem;font-weight:600;color:var(--gray-800)}
+.order-date{font-size:.75rem;color:var(--gray-400);margin-top:.125rem}
+.order-price{font-size:.9rem;font-weight:700;color:var(--gray-900)}
+.order-status{font-size:.7rem;font-weight:600;padding:.2rem .6rem;border-radius:100px}
+.status-delivered{background:var(--green-50);color:var(--green-700)}
+.status-pending{background:#fef3c7;color:#92400e}
+.status-processing{background:#eff6ff;color:#1d4ed8}
+.quick-links-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.quick-link{background:var(--gray-50);border-radius:var(--radius);padding:1rem;text-align:center;cursor:pointer;transition:var(--transition);border:1.5px solid transparent}
+.quick-link:hover{background:var(--green-50);border-color:var(--green-300)}
+.ql-icon{font-size:1.5rem;margin-bottom:.375rem}
+.ql-label{font-size:.8rem;font-weight:600;color:var(--gray-700)}
+.chart-bars{display:flex;align-items:flex-end;gap:.5rem;height:120px;margin-top:1rem}
+.chart-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:.375rem}
+.chart-bar{width:100%;border-radius:4px 4px 0 0;transition:height .5s ease;position:relative;cursor:pointer}
+.chart-bar:hover::after{content:attr(data-val);position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:.65rem;font-weight:700;color:var(--gray-700);white-space:nowrap}
+.chart-label{font-size:.65rem;color:var(--gray-400);font-weight:500}
+
+/* LOGIN */
+.login-page{min-height:calc(100vh - 64px);background:linear-gradient(135deg,var(--green-50) 0%,var(--gray-50) 50%,var(--green-50) 100%);display:flex;align-items:center;justify-content:center;padding:2rem 1rem}
+.login-card{background:white;border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);overflow:hidden;width:100%;max-width:900px;display:grid;grid-template-columns:1fr 1fr}
+.login-left{background:linear-gradient(135deg,var(--green-700),var(--green-900));padding:3rem;display:flex;flex-direction:column;justify-content:center}
+.login-left-logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:800;color:white;margin-bottom:2rem;display:flex;align-items:center;gap:.625rem}
+.login-left-title{font-size:2rem;color:white;line-height:1.25;margin-bottom:1rem}
+.login-left-sub{font-size:.9rem;color:rgba(255,255,255,.7);line-height:1.7;margin-bottom:2rem}
+.login-perks{display:flex;flex-direction:column;gap:.75rem}
+.login-perk{display:flex;align-items:center;gap:.75rem;color:rgba(255,255,255,.85);font-size:.875rem}
+.login-perk-dot{width:20px;height:20px;background:var(--green-400);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;flex-shrink:0;color:var(--green-900)}
+.login-right{padding:3rem}
+.login-right-title{font-size:1.625rem;color:var(--gray-900);margin-bottom:.375rem}
+.login-right-sub{font-size:.875rem;color:var(--gray-500);margin-bottom:2rem}
+.form-group{margin-bottom:1.25rem}
+.form-label{display:block;font-size:.8rem;font-weight:600;color:var(--gray-700);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.04em}
+.form-input{width:100%;padding:.875rem 1rem;border:1.5px solid var(--gray-200);border-radius:var(--radius);font-size:.95rem;color:var(--gray-800);transition:var(--transition);background:white}
+.form-input:focus{outline:none;border-color:var(--green-500);box-shadow:0 0 0 3px rgba(34,197,94,.12)}
+.form-input::placeholder{color:var(--gray-300)}
+.form-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
+.form-check{display:flex;align-items:center;gap:.5rem;font-size:.875rem;color:var(--gray-600);cursor:pointer}
+.form-forgot{font-size:.875rem;color:var(--green-600);font-weight:600;cursor:pointer}
+.btn-submit{width:100%;padding:1rem;background:linear-gradient(135deg,var(--green-500),var(--green-700));color:white;font-size:1rem;font-weight:700;border-radius:var(--radius);cursor:pointer;transition:var(--transition);margin-bottom:1.25rem}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(22,163,74,.3)}
+.divider{display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem}
+.divider-line{flex:1;height:1px;background:var(--gray-100)}
+.divider-text{font-size:.8rem;color:var(--gray-400);white-space:nowrap}
+.social-btns{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.5rem}
+.social-btn{padding:.75rem;border:1.5px solid var(--gray-200);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;gap:.5rem;font-size:.875rem;font-weight:600;color:var(--gray-700);cursor:pointer;transition:var(--transition)}
+.social-btn:hover{border-color:var(--gray-400);background:var(--gray-50)}
+.login-signup{text-align:center;font-size:.875rem;color:var(--gray-500)}
+.login-signup span{color:var(--green-600);font-weight:600;cursor:pointer}
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--green-700);color:white;padding:.875rem 1.25rem;border-radius:var(--radius);box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:.625rem;font-size:.9rem;font-weight:500;z-index:3000;transform:translateY(100px);opacity:0;transition:all .4s cubic-bezier(.4,0,.2,1)}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* CART PAGE */
+.cart-page{max-width:1100px;margin:0 auto;padding:2.5rem 1.5rem}
+.cart-page-title{font-size:2rem;color:var(--gray-900);margin-bottom:.375rem}
+.cart-page-sub{font-size:.9rem;color:var(--gray-400);margin-bottom:2rem}
+.cart-layout{display:grid;grid-template-columns:1fr 360px;gap:1.5rem;align-items:start}
+.cart-items-list{background:white;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);border:1px solid var(--gray-100);overflow:hidden}
+.cart-item-row{display:grid;grid-template-columns:auto 1fr auto auto;gap:1rem;align-items:center;padding:1.25rem 1.5rem;border-bottom:1px solid var(--gray-50)}
+.cart-item-row:last-child{border-bottom:none}
+.cir-img{width:64px;height:64px;background:var(--gray-50);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:2rem;border:1px solid var(--gray-100)}
+.cir-info{}
+.cir-name{font-size:.9rem;font-weight:600;color:var(--gray-800);margin-bottom:.25rem}
+.cir-cat{font-size:.75rem;color:var(--green-600);font-weight:600}
+.cir-unit{font-size:.75rem;color:var(--gray-400);margin-top:.125rem}
+.cir-qty{display:flex;align-items:center;gap:.375rem}
+.cir-price{text-align:right}
+.cir-total{font-size:1rem;font-weight:700;color:var(--gray-900)}
+.cir-each{font-size:.75rem;color:var(--gray-400);margin-top:.125rem}
+.order-summary{background:white;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);border:1px solid var(--gray-100);padding:1.5rem;position:sticky;top:80px}
+.os-title{font-size:1.1rem;font-weight:700;color:var(--gray-900);margin-bottom:1.25rem;padding-bottom:.875rem;border-bottom:1px solid var(--gray-100)}
+.os-row{display:flex;justify-content:space-between;font-size:.875rem;margin-bottom:.625rem}
+.os-row span:first-child{color:var(--gray-500)}
+.os-row span:last-child{font-weight:600;color:var(--gray-800)}
+.os-divider{border:none;border-top:1.5px dashed var(--gray-200);margin:1rem 0}
+.os-total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem}
+.os-total-label{font-size:1rem;font-weight:700;color:var(--gray-900)}
+.os-total-val{font-size:1.375rem;font-weight:800;color:var(--green-700)}
+.promo-wrap{display:flex;gap:.625rem;margin-bottom:1.25rem}
+.promo-input{flex:1;padding:.625rem .875rem;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);font-size:.85rem}
+.promo-input:focus{outline:none;border-color:var(--green-400)}
+.promo-btn{padding:.625rem 1rem;background:var(--gray-800);color:white;border-radius:var(--radius-sm);font-size:.85rem;font-weight:600;cursor:pointer;transition:var(--transition)}
+.promo-btn:hover{background:var(--green-700)}
+.delivery-options{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.25rem}
+.delivery-opt{display:flex;align-items:center;gap:.75rem;padding:.75rem;border:1.5px solid var(--gray-200);border-radius:var(--radius);cursor:pointer;transition:var(--transition)}
+.delivery-opt.selected{border-color:var(--green-500);background:var(--green-50)}
+.delivery-opt input{accent-color:var(--green-600)}
+.delivery-info{flex:1}
+.delivery-name{font-size:.85rem;font-weight:600;color:var(--gray-800)}
+.delivery-time{font-size:.75rem;color:var(--gray-400)}
+.delivery-price{font-size:.85rem;font-weight:700;color:var(--green-700)}
+
+/* FOOTER */
+.footer{background:var(--gray-900);color:white;margin-top:auto}
+.footer-main{max-width:1280px;margin:0 auto;padding:3.5rem 1.5rem 2rem;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem}
+.footer-brand .logo{color:white;margin-bottom:1rem}
+.footer-brand p{font-size:.85rem;color:rgba(255,255,255,.5);line-height:1.75;max-width:280px;margin-bottom:1.5rem}
+.footer-social{display:flex;gap:.625rem}
+.social-icon{width:36px;height:36px;background:rgba(255,255,255,.08);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;transition:var(--transition)}
+.social-icon:hover{background:var(--green-600)}
+.footer-col-title{font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.4);margin-bottom:1.25rem}
+.footer-links{display:flex;flex-direction:column;gap:.625rem}
+.footer-link{font-size:.875rem;color:rgba(255,255,255,.6);cursor:pointer;transition:var(--transition);width:fit-content}
+.footer-link:hover{color:var(--green-400)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding:1.25rem 1.5rem;max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
+.footer-copy{font-size:.8rem;color:rgba(255,255,255,.35)}
+.footer-powered{font-size:.8rem;color:rgba(255,255,255,.35);display:flex;align-items:center;gap:.375rem}
+.footer-powered span{color:var(--green-400);font-weight:600}
+.footer-badges{display:flex;gap:.5rem}
+.footer-badge{font-size:.7rem;padding:.25rem .6rem;border-radius:100px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.1)}
+
+/* OFFERS SECTION */
+.offers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-bottom:3rem}
+.offer-card{border-radius:var(--radius-xl);padding:1.75rem;position:relative;overflow:hidden;cursor:pointer;transition:var(--transition)}
+.offer-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.offer-card-1{background:linear-gradient(135deg,#065f46,#059669)}
+.offer-card-2{background:linear-gradient(135deg,#7c2d12,#c2410c)}
+.offer-card-3{background:linear-gradient(135deg,#1e3a8a,#2563eb)}
+.offer-tag{font-size:.75rem;font-weight:700;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem}
+.offer-title{font-size:1.375rem;font-weight:800;color:white;margin-bottom:.375rem}
+.offer-sub{font-size:.85rem;color:rgba(255,255,255,.65);margin-bottom:1rem}
+.offer-btn{display:inline-flex;align-items:center;gap:.375rem;background:rgba(255,255,255,.2);color:white;font-size:.8rem;font-weight:600;padding:.5rem 1rem;border-radius:100px;border:1px solid rgba(255,255,255,.25)}
+.offer-emoji{position:absolute;right:1rem;bottom:1rem;font-size:3.5rem;opacity:.25}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;text-align:center}
+  .hero-visual{display:none}
+  .hero-stats{justify-content:center}
+  .dash-grid{grid-template-columns:1fr}
+  .cart-layout{grid-template-columns:1fr}
+  .order-summary{position:static}
+  .footer-main{grid-template-columns:1fr 1fr;row-gap:2rem}
+  .about-grid{grid-template-columns:1fr}
+  .login-card{grid-template-columns:1fr;max-width:480px}
+  .login-left{display:none}
+  .offers-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .btn-login{display:none}
+  .hamburger{display:flex}
+  .products-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .footer-main{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .cart-item-row{grid-template-columns:auto 1fr}
+  .cir-qty,.cir-price{grid-column:2}
+  .offers-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+// ============ DATA ============
+const PRODUCTS = [
+  {id:1,name:'Organic Tomatoes',price:49,mrp:65,weight:'500g',emoji:'🍅',category:'Vegetables',tag:'Best Seller',badge:'Popular'},
+  {id:2,name:'Fresh Spinach',price:29,mrp:39,weight:'250g',emoji:'🥬',category:'Leafy Greens',tag:'Organic',badge:'Fresh'},
+  {id:3,name:'Baby Carrots',price:55,mrp:70,weight:'500g',emoji:'🥕',category:'Root Vegs',tag:'Crunchy',badge:null},
+  {id:4,name:'Bell Peppers Mix',price:89,mrp:110,weight:'3 pcs',emoji:'🫑',category:'Vegetables',tag:'Colorful',badge:'Sale'},
+  {id:5,name:'Broccoli Crown',price:69,mrp:85,weight:'400g',emoji:'🥦',category:'Vegetables',tag:'Superfood',badge:'New'},
+  {id:6,name:'Sweet Corn',price:35,mrp:45,weight:'2 pcs',emoji:'🌽',category:'Vegetables',tag:'Seasonal',badge:null},
+  {id:7,name:'Purple Cabbage',price:45,mrp:58,weight:'500g',emoji:'🫐',category:'Vegetables',tag:'Organic',badge:null},
+  {id:8,name:'Cucumber Farm',price:25,mrp:35,weight:'2 pcs',emoji:'🥒',category:'Vegetables',tag:'Hydrating',badge:'Fresh'},
+  {id:9,name:'Red Onion',price:30,mrp:42,weight:'500g',emoji:'🧅',category:'Root Vegs',tag:'Essential',badge:null},
+  {id:10,name:'Garlic Bunch',price:38,mrp:50,weight:'100g',emoji:'🧄',category:'Herbs',tag:'Aromatic',badge:null},
+  {id:11,name:'Ginger Root',price:28,mrp:38,weight:'100g',emoji:'🫚',category:'Herbs',tag:'Medicinal',badge:null},
+  {id:12,name:'Potatoes Premium',price:42,mrp:55,weight:'1kg',emoji:'🥔',category:'Root Vegs',tag:'Starchy',badge:'Popular'},
+];
+
+const CATEGORIES = [
+  {name:'All',icon:'🛒'},{name:'Vegetables',icon:'🥦'},{name:'Leafy Greens',icon:'🥬'},
+  {name:'Root Vegs',icon:'🥕'},{name:'Herbs',icon:'🌿'},{name:'Fruits',icon:'🍎'},
+];
+
+const TEAM = [
+  {name:'Himanshi Ranga',role:'Founder & CEO',emoji:'👩‍🌾'},
+  {name:'Rahul',role:'Head of Farming',emoji:'👨‍🌾'},
+  {name:'tushar',role:'Quality Manager',emoji:'👩‍💼'},
+  {name:'Aryan nigam',role:'Delivery Lead',emoji:'👨‍🚀'},
+];
+
+const ORDERS = [
+  {id:'#ORD-2401',items:'Tomatoes, Spinach +3',date:'Today, 9:30 AM',amount:248,status:'delivered',emoji:'🛍️'},
+  {id:'#ORD-2400',items:'Broccoli, Peppers',date:'Yesterday',amount:158,status:'pending',emoji:'📦'},
+  {id:'#ORD-2399',items:'Mixed Vegetables',date:'Apr 24',amount:392,status:'processing',emoji:'🚚'},
+];
+
+// ============ STATE ============
+let state = {
+  page: 'home',
+  cart: [],
+  drawerOpen: false,
+  mobileMenuOpen: false,
+  activeCategory: 'All',
+  loginEmail: '',
+  loginPassword: '',
+  showToast: false,
+  toastMsg: '',
+  selectedDelivery: 'express',
+  loginForm: {email:'',password:''},
+};
+
+// ============ HELPERS ============
+function cartCount(){return state.cart.reduce((s,i)=>s+i.qty,0)}
+function cartTotal(){return state.cart.reduce((s,i)=>s+(i.price*i.qty),0)}
+function getCartItem(id){return state.cart.find(i=>i.id===id)}
+
+function addToCart(product){
+  const existing = getCartItem(product.id);
+  if(existing){existing.qty++}
+  else{state.cart.push({...product,qty:1})}
+  showToast('Added to cart! 🛒');
+  render();
+}
+function removeFromCart(id){
+  state.cart=state.cart.filter(i=>i.id!==id);
+  render();
+}
+function changeQty(id,delta){
+  const item=getCartItem(id);
+  if(!item)return;
+  item.qty+=delta;
+  if(item.qty<=0)removeFromCart(id);
+  else render();
+}
+
+let toastTimeout;
+function showToast(msg){
+  state.toastMsg=msg;
+  state.showToast=true;
+  render();
+  clearTimeout(toastTimeout);
+  toastTimeout=setTimeout(()=>{state.showToast=false;render();},2800);
+}
+
+function nav(page){
+  state.page=page;
+  state.mobileMenuOpen=false;
+  state.drawerOpen=false;
+  window.scrollTo({top:0,behavior:'smooth'});
+  render();
+}
+
+// ============ COMPONENTS ============
+function Navbar(){
+  const count=cartCount();
+  return `
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="logo" onclick="nav('home')" style="cursor:pointer">
+      <div class="logo-icon">🌿</div>
+      <span>HR Veg Organic</span>
+    </div>
+    <div class="nav-links">
+      <div class="nav-link ${state.page==='home'?'active':''}" onclick="nav('home')">Home</div>
+      <div class="nav-link ${state.page==='about'?'active':''}" onclick="nav('about')">About</div>
+      <div class="nav-link ${state.page==='dashboard'?'active':''}" onclick="nav('dashboard')">Dashboard</div>
+    </div>
+    <div class="nav-actions">
+      <div class="cart-btn" onclick="toggleDrawer()">
+        🛒
+        ${count>0?`<span class="cart-badge">${count}</span>`:''}
+      </div>
+      <button class="btn-login" onclick="nav('login')">Login</button>
+      <div class="hamburger" onclick="toggleMobileMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu ${state.mobileMenuOpen?'open':''}">
+  <div class="mobile-link" onclick="nav('home')">🏠 Home</div>
+  <div class="mobile-link" onclick="nav('about')">🌱 About</div>
+  <div class="mobile-link" onclick="nav('dashboard')">📊 Dashboard</div>
+  <div class="mobile-link" onclick="nav('cart')">🛒 Cart ${count>0?`(${count})`:''}</div>
+  <div class="mobile-link" onclick="nav('login')">👤 Login</div>
+</div>`;
+}
+
+function toggleDrawer(){state.drawerOpen=!state.drawerOpen;render()}
+function toggleMobileMenu(){state.mobileMenuOpen=!state.mobileMenuOpen;render()}
+
+function CartDrawer(){
+  const items=state.cart;
+  const total=cartTotal();
+  const delivery=total>499?0:49;
+  return `
+<div class="drawer-overlay ${state.drawerOpen?'open':''}" onclick="toggleDrawer()"></div>
+<div class="cart-drawer ${state.drawerOpen?'open':''}">
+  <div class="drawer-header">
+    <div class="drawer-title">🛒 My Cart <span style="font-size:.8rem;color:var(--gray-400);font-weight:400">(${cartCount()} items)</span></div>
+    <div class="drawer-close" onclick="toggleDrawer()">✕</div>
+  </div>
+  <div class="drawer-body">
+    ${items.length===0?`
+    <div class="empty-cart">
+      <div class="empty-cart-icon">🛒</div>
+      <h3>Your cart is empty</h3>
+      <p>Add some fresh organics to get started!</p>
+    </div>
+    `:items.map(item=>`
+    <div class="cart-item">
+      <div class="ci-icon">${item.emoji}</div>
+      <div class="ci-info">
+        <div class="ci-name">${item.name}</div>
+        <div class="ci-price">₹${item.price} × ${item.qty} = <b style="color:var(--green-700)">₹${item.price*item.qty}</b></div>
+      </div>
+      <div class="ci-actions">
+        <div class="qty-control">
+          <div class="qty-btn" onclick="changeQty(${item.id},-1)">−</div>
+          <span class="qty-num">${item.qty}</span>
+          <div class="qty-btn" onclick="changeQty(${item.id},1)">+</div>
+        </div>
+        <div class="ci-remove" onclick="removeFromCart(${item.id})">🗑</div>
+      </div>
+    </div>`).join('')}
+  </div>
+  ${items.length>0?`
+  <div class="drawer-footer">
+    <div class="subtotal-row"><span class="subtotal-label">Subtotal</span><span class="subtotal-val">₹${total}</span></div>
+    <div class="subtotal-row"><span class="subtotal-label">Delivery</span><span class="subtotal-val">${delivery===0?'<span style="color:var(--green-600)">FREE</span>':'₹'+delivery}</span></div>
+    ${total<499?`<div style="font-size:.75rem;color:var(--green-600);margin-bottom:.5rem">Add ₹${499-total} more for free delivery!</div>`:''}
+    <div class="total-row">
+      <span class="total-label">Total</span>
+      <span class="total-val">₹${total+delivery}</span>
+    </div>
+    <button class="btn-checkout" onclick="showToast('Order placed successfully! 🎉')">
+      ⚡ Checkout — ₹${total+delivery}
+    </button>
+  </div>`:''}
+</div>`;
+}
+
+function ProductCard(p){
+  const item=getCartItem(p.id);
+  return `
+<div class="product-card">
+  ${p.badge?`<div class="product-badge ${p.badge==='Sale'?'sale':p.badge==='New'?'new':''}">${p.badge}</div>`:''}
+  <div class="product-img-wrap">
+    <span>${p.emoji}</span>
+    <div class="product-wishlist">♡</div>
+  </div>
+  <div class="product-info">
+    <div class="product-tag">${p.tag}</div>
+    <div class="product-name">${p.name}</div>
+    <div class="product-weight">${p.weight} · ${p.category}</div>
+    <div class="product-footer">
+      <div class="product-price">₹${p.price}<span>₹${p.mrp}</span></div>
+      ${item?`
+      <div class="qty-control">
+        <div class="qty-btn" onclick="changeQty(${p.id},-1)">−</div>
+        <span class="qty-num">${item.qty}</span>
+        <div class="qty-btn" onclick="changeQty(${p.id},1)">+</div>
+      </div>
+      `:`<button class="btn-add" onclick="addToCart(${JSON.stringify(p).replace(/"/g,'&quot;')})">+ Add</button>`}
+    </div>
+  </div>
+</div>`;
+}
+
+function Hero(){
+  return `
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">🌿 100% Certified Organic</div>
+      <h1 class="hero-title">Fresh Organic<br><span>Vegetables</span><br>Delivered Daily</h1>
+      <p class="hero-sub">From our farms straight to your doorstep. No pesticides, no middlemen — just pure, wholesome goodness grown with love in Haryana's fertile fields.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">🛒 Shop Now</button>
+        <button class="btn-outline" onclick="nav('about')">Our Story →</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-num">500+</div><div class="hero-stat-label">Products</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">12K+</div><div class="hero-stat-label">Happy Customers</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">4.9★</div><div class="hero-stat-label">Rating</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">30min</div><div class="hero-stat-label">Delivery</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-cards-stack">
+        <div class="hero-card-float hero-card-1">
+          <div class="hc-icon" style="background:rgba(34,197,94,.2)">🍅</div>
+          <div class="hc-text"><p>Just Added</p><b>Organic Tomatoes</b></div>
+          <div class="hc-price">₹49</div>
+        </div>
+        <div class="hero-card-float hero-card-2">
+          <div class="hc-icon" style="background:rgba(34,197,94,.2)">🥬</div>
+          <div class="hc-text"><p>Fresh</p><b>Spinach</b></div>
+          <div class="hc-price">₹29</div>
+        </div>
+        <div class="hero-card-float hero-card-3">
+          <div class="hc-icon" style="background:rgba(34,197,94,.2)">⭐</div>
+          <div class="hc-text"><p>Rating</p><b>4.9 / 5.0</b></div>
+        </div>
+        <div class="hero-card-float hero-card-4">
+          <div class="hc-icon" style="background:rgba(251,191,36,.2)">⚡</div>
+          <div class="hc-text"><p>Delivery</p><b>~30 mins</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>`;
+}
+
+function FeaturesStrip(){
+  return `
+<div class="features-strip">
+  <div class="features-inner">
+    <div class="feature-item"><span class="feature-icon">⚡</span>30-Min Express Delivery</div>
+    <div class="feature-item"><span class="feature-icon">🌿</span>100% Certified Organic</div>
+    <div class="feature-item"><span class="feature-icon">🔄</span>Easy Returns</div>
+    <div class="feature-item"><span class="feature-icon">💳</span>Secure Payments</div>
+    <div class="feature-item"><span class="feature-icon">🏪</span>Farm to Doorstep</div>
+  </div>
+</div>`;
+}
+
+function OffersSection(){
+  return `
+<div class="section" style="padding-bottom:0">
+  <div class="section-inner">
+    <div class="offers-grid">
+      <div class="offer-card offer-card-1">
+        <div class="offer-tag">Today's Offer</div>
+        <div class="offer-title">Fresh Leafy Greens</div>
+        <div class="offer-sub">Up to 30% off on all greens</div>
+        <div class="offer-btn">Shop Now →</div>
+        <div class="offer-emoji">🥬</div>
+      </div>
+      <div class="offer-card offer-card-2">
+        <div class="offer-tag">Weekend Deal</div>
+        <div class="offer-title">Root Vegetables</div>
+        <div class="offer-sub">Buy 2 get 1 free!</div>
+        <div class="offer-btn">Grab Deal →</div>
+        <div class="offer-emoji">🥕</div>
+      </div>
+      <div class="offer-card offer-card-3">
+        <div class="offer-tag">Free Delivery</div>
+        <div class="offer-title">Orders over ₹499</div>
+        <div class="offer-sub">Use code: ORGANIC</div>
+        <div class="offer-btn">Order Now →</div>
+        <div class="offer-emoji">🚀</div>
+      </div>
+    </div>
+  </div>
+</div>`;
+}
+
+function ProductsSection(){
+  const filtered = state.activeCategory==='All'?PRODUCTS:PRODUCTS.filter(p=>p.category===state.activeCategory);
+  return `
+<section class="section" id="products">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-tag">🌿 Fresh & Organic</div>
+        <h2 class="section-title">Shop by Category</h2>
+        <p class="section-sub">Handpicked from our partner farms every morning</p>
+      </div>
+      <div class="view-all" onclick="nav('cart')">View Cart →</div>
+    </div>
+    <div class="categories-grid">
+      ${CATEGORIES.map(c=>`
+      <div class="cat-card ${state.activeCategory===c.name?'active':''}" onclick="setCategory('${c.name}')">
+        <div class="cat-icon">${c.icon}</div>
+        <div class="cat-name">${c.name}</div>
+      </div>`).join('')}
+    </div>
+    <div class="products-grid">
+      ${filtered.map(p=>ProductCard(p)).join('')}
+    </div>
+  </div>
+</section>`;
+}
+
+function setCategory(cat){state.activeCategory=cat;render()}
+
+function Footer(){
+  return `
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <div class="logo" style="margin-bottom:1rem"><div class="logo-icon">🌿</div><span>HR Veg Organic</span></div>
+      <p>Bringing you the freshest certified organic vegetables straight from Haryana's lush farms to your kitchen. Pure. Natural. Wholesome.</p>
+      <div class="footer-social">
+        <div class="social-icon">📘</div>
+        <div class="social-icon">📸</div>
+        <div class="social-icon">🐦</div>
+        <div class="social-icon">▶️</div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Quick Links</div>
+      <div class="footer-links">
+        <div class="footer-link" onclick="nav('home')">Home</div>
+        <div class="footer-link" onclick="nav('about')">About Us</div>
+        <div class="footer-link" onclick="nav('dashboard')">Dashboard</div>
+        <div class="footer-link">Our Farms</div>
+        <div class="footer-link">Careers</div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Categories</div>
+      <div class="footer-links">
+        <div class="footer-link">Vegetables</div>
+        <div class="footer-link">Leafy Greens</div>
+        <div class="footer-link">Root Veggies</div>
+        <div class="footer-link">Herbs & Spices</div>
+        <div class="footer-link">Seasonal Picks</div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Support</div>
+      <div class="footer-links">
+        <div class="footer-link">Contact Us</div>
+        <div class="footer-link">FAQ</div>
+        <div class="footer-link">Returns</div>
+        <div class="footer-link">Track Order</div>
+        <div class="footer-link">Privacy Policy</div>
+      </div>
+      <div style="margin-top:1.5rem">
+        <div class="footer-col-title">Contact</div>
+        <div style="font-size:.8rem;color:rgba(255,255,255,.5);line-height:1.8">
+          📞 +91 98765 43210<br>
+          ✉️ hello@hrvegorganic.in<br>
+          📍 Gurugram, Haryana
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 HR Veg Organic. All rights reserved.</div>
+    <div class="footer-powered">Powered by <span>Himanshi Ranga</span> · Built with ♡ for fresh living</div>
+    <div class="footer-badges">
+      <div class="footer-badge">🔒 SSL Secure</div>
+      <div class="footer-badge">🌿 100% Organic</div>
+      <div class="footer-badge">♻️ Eco Friendly</div>
+    </div>
+  </div>
+</footer>`;
+}
+
+// ============ PAGES ============
+function HomePage(){
+  return Hero()+FeaturesStrip()+OffersSection()+ProductsSection();
+}
+
+function AboutPage(){
+  return `
+<div style="padding-top:0">
+  <div class="about-hero">
+    <div class="about-grid">
+      <div>
+        <div class="about-badge">🌱 Our Story</div>
+        <h1 class="about-title">Growing Goodness<br>Since 2018</h1>
+        <p class="about-text">HR Veg Organic was born from a simple belief: everyone deserves access to food that's truly good for them and the planet. Founded by Himanshi Ranga in the heart of Haryana, we partner with over 50 certified organic farms to bring you the freshest produce daily.</p>
+        <p class="about-text">We work directly with farmers who share our passion for sustainable agriculture, fair trade, and zero-pesticide growing methods. When you buy from us, you're supporting local families and a healthier future.</p>
+        <div style="display:flex;gap:2rem;margin-top:1.5rem;flex-wrap:wrap">
+          <div><div style="font-size:1.75rem;font-weight:800;color:var(--green-700);font-family:'Playfair Display',serif">50+</div><div style="font-size:.8rem;color:var(--gray-500);font-weight:500">Farm Partners</div></div>
+          <div><div style="font-size:1.75rem;font-weight:800;color:var(--green-700);font-family:'Playfair Display',serif">12K+</div><div style="font-size:.8rem;color:var(--gray-500);font-weight:500">Happy Families</div></div>
+          <div><div style="font-size:1.75rem;font-weight:800;color:var(--green-700);font-family:'Playfair Display',serif">6 yrs</div><div style="font-size:.8rem;color:var(--gray-500);font-weight:500">Of Organic Excellence</div></div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="about-img-grid">
+          <div class="about-img-card"><div class="about-img-icon">🌾</div><div class="about-img-title">Our Farms</div><div class="about-img-sub">Haryana's best soil</div></div>
+          <div class="about-img-card"><div class="about-img-icon">🔬</div><div class="about-img-title">Lab Tested</div><div class="about-img-sub">Zero pesticides</div></div>
+          <div class="about-img-card"><div class="about-img-icon">🚚</div><div class="about-img-title">Fast Delivery</div><div class="about-img-sub">30 mins express</div></div>
+          <div class="about-img-card"><div class="about-img-icon">♻️</div><div class="about-img-title">Eco Packing</div><div class="about-img-sub">100% recyclable</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="section" style="background:white">
+    <div class="section-inner">
+      <div style="text-align:center;margin-bottom:2rem">
+        <div class="section-tag">💚 Our Values</div>
+        <h2 class="section-title">What We Stand For</h2>
+      </div>
+      <div class="values-grid">
+        ${[
+          {icon:'🌱',title:'100% Organic',text:'Every product is certified organic, grown without synthetic fertilizers or pesticides. We follow strict Agmark and NPOP standards.'},
+          {icon:'🤝',title:'Fair Trade',text:'We ensure farmers get fair prices for their hard work. Transparent pricing means no exploitation in our supply chain.'},
+          {icon:'⚡',title:'Farm-to-Fork Speed',text:'Our logistics network delivers from farm gates to your door in under 30 minutes in select areas, preserving maximum freshness.'},
+          {icon:'♻️',title:'Zero Waste',text:'Eco-friendly packaging, composting programs, and sustainable delivery practices minimize our environmental footprint.'},
+          {icon:'🔬',title:'Quality Tested',text:'Every batch is lab-tested for pesticide residues, heavy metals, and microbial contaminants before reaching your table.'},
+          {icon:'❤️',title:'Community First',text:"10% of profits go back to rural farming communities through education, healthcare, and infrastructure development."},
+        ].map(v=>`
+        <div class="value-card">
+          <div class="value-icon-wrap">${v.icon}</div>
+          <div class="value-title">${v.title}</div>
+          <div class="value-text">${v.text}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>
+  <div class="team-section">
+    <div class="team-inner">
+      <div class="section-tag" style="background:rgba(255,255,255,.1);color:var(--green-300);margin-bottom:.75rem">👥 Our Team</div>
+      <h2 class="team-title">The People Behind the Green</h2>
+      <p class="team-sub">Passionate individuals who wake up every day to bring freshness to your table</p>
+      <div class="team-grid">
+        ${TEAM.map(t=>`
+        <div class="team-card">
+          <div class="team-avatar">${t.emoji}</div>
+          <div class="team-name">${t.name}</div>
+          <div class="team-role">${t.role}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>
+</div>`;
+}
+
+function DashboardPage(){
+  const barData=[{l:'Mon',v:65},{l:'Tue',v:80},{l:'Wed',v:55},{l:'Thu',v:90},{l:'Fri',v:70},{l:'Sat',v:95},{l:'Sun',v:85}];
+  const maxV=Math.max(...barData.map(b=>b.v));
+  return `
+<div>
+  <div class="dash-header">
+    <div class="dash-header-inner">
+      <div class="dash-greeting">Good morning, Himanshi 👋</div>
+      <h1 class="dash-title">Your Dashboard</h1>
+      <div class="dash-date">${new Date().toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}</div>
+    </div>
+  </div>
+  <div class="dash-body">
+    <div class="stats-grid">
+      ${[
+        {icon:'🛍️',label:'Total Orders',value:'247',change:'+12%',up:true,bg:'#f0fdf4',color:'#16a34a'},
+        {icon:'💰',label:'Total Revenue',value:'₹38.4K',change:'+8.3%',up:true,bg:'#eff6ff',color:'#2563eb'},
+        {icon:'👥',label:'Customers',value:'1,284',change:'+23%',up:true,bg:'#fef3c7',color:'#d97706'},
+        {icon:'⭐',label:'Avg Rating',value:'4.9',change:'+0.1',up:true,bg:'#fdf4ff',color:'#9333ea'},
+        {icon:'🔄',label:'Returns',value:'3',change:'-2',up:false,bg:'#fff1f2',color:'#dc2626'},
+        {icon:'⚡',label:'Avg Delivery',value:'28 min',change:'-3min',up:true,bg:'#f0fdf4',color:'#16a34a'},
+      ].map(s=>`
+      <div class="stat-card">
+        <div class="stat-icon" style="background:${s.bg}">${s.icon}</div>
+        <div class="stat-info">
+          <div class="stat-label">${s.label}</div>
+          <div class="stat-value">${s.value}</div>
+          <div class="stat-change ${s.up?'up':'down'}">${s.up?'↑':'↓'} ${s.change}</div>
+        </div>
+      </div>`).join('')}
+    </div>
+    <div class="dash-grid">
+      <div>
+        <div class="dash-card" style="margin-bottom:1.25rem">
+          <div class="dash-card-header">
+            <span class="dash-card-title">📈 Weekly Sales</span>
+            <span class="dash-card-action">This Week</span>
+          </div>
+          <div class="chart-bars">
+            ${barData.map(b=>`
+            <div class="chart-bar-wrap">
+              <div class="chart-bar" data-val="₹${b.v*100}" style="height:${(b.v/maxV)*100}%;background:linear-gradient(to top,var(--green-600),var(--green-400));min-height:8px"></div>
+              <div class="chart-label">${b.l}</div>
+            </div>`).join('')}
+          </div>
+          <div style="display:flex;gap:1rem;margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--gray-100)">
+            <div style="flex:1;text-align:center"><div style="font-size:.75rem;color:var(--gray-400);margin-bottom:.25rem">Total Sales</div><div style="font-size:1.1rem;font-weight:700;color:var(--green-700)">₹54,200</div></div>
+            <div style="flex:1;text-align:center"><div style="font-size:.75rem;color:var(--gray-400);margin-bottom:.25rem">Orders</div><div style="font-size:1.1rem;font-weight:700;color:var(--gray-900)">247</div></div>
+            <div style="flex:1;text-align:center"><div style="font-size:.75rem;color:var(--gray-400);margin-bottom:.25rem">Avg Order</div><div style="font-size:1.1rem;font-weight:700;color:var(--gray-900)">₹219</div></div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <span class="dash-card-title">📦 Recent Orders</span>
+            <span class="dash-card-action">View All</span>
+          </div>
+          ${ORDERS.map(o=>`
+          <div class="order-item">
+            <div class="order-icon">${o.emoji}</div>
+            <div class="order-info">
+              <div class="order-name">${o.id} · ${o.items}</div>
+              <div class="order-date">${o.date}</div>
+            </div>
+            <div style="text-align:right">
+              <div class="order-price">₹${o.amount}</div>
+              <div class="order-status status-${o.status}" style="margin-top:.375rem;display:inline-block">${o.status.charAt(0).toUpperCase()+o.status.slice(1)}</div>
+            </div>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1.25rem">
+        <div class="dash-card">
+          <div class="dash-card-header"><span class="dash-card-title">⚡ Quick Actions</span></div>
+          <div class="quick-links-grid">
+            <div class="quick-link"><div class="ql-icon">➕</div><div class="ql-label">Add Product</div></div>
+            <div class="quick-link" onclick="nav('cart')"><div class="ql-icon">🛒</div><div class="ql-label">View Cart</div></div>
+            <div class="quick-link"><div class="ql-icon">📊</div><div class="ql-label">Analytics</div></div>
+            <div class="quick-link"><div class="ql-icon">⚙️</div><div class="ql-label">Settings</div></div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header"><span class="dash-card-title">🔥 Top Products</span></div>
+          ${PRODUCTS.slice(0,5).map((p,i)=>`
+          <div style="display:flex;align-items:center;gap:.75rem;padding:.625rem 0;border-bottom:1px solid var(--gray-50)">
+            <div style="font-size:1.25rem;width:32px;text-align:center">${p.emoji}</div>
+            <div style="flex:1">
+              <div style="font-size:.825rem;font-weight:600;color:var(--gray-800)">${p.name}</div>
+              <div style="font-size:.7rem;color:var(--gray-400)">${p.category}</div>
+            </div>
+            <div style="font-size:.8rem;font-weight:700;color:var(--green-700)">₹${p.price}</div>
+          </div>`).join('')}
+        </div>
+        <div class="dash-card" style="background:linear-gradient(135deg,var(--green-700),var(--green-900));border:none">
+          <div style="font-size:.75rem;color:rgba(255,255,255,.6);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem">Today's Goal</div>
+          <div style="font-size:1.5rem;font-weight:800;color:white;font-family:'Playfair Display',serif;margin-bottom:.5rem">₹8,000</div>
+          <div style="background:rgba(255,255,255,.15);border-radius:100px;height:8px;margin-bottom:.5rem">
+            <div style="width:67%;height:100%;background:var(--green-400);border-radius:100px"></div>
+          </div>
+          <div style="font-size:.8rem;color:rgba(255,255,255,.7)">₹5,376 achieved · 67%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`;
+}
+
+function LoginPage(){
+  return `
+<div class="login-page">
+  <div class="login-card">
+    <div class="login-left">
+      <div class="login-left-logo">🌿 HR Veg Organic</div>
+      <h2 class="login-left-title">Welcome back to fresh living</h2>
+      <p class="login-left-sub">Sign in to access your personalized organic grocery experience, track orders, and enjoy exclusive member benefits.</p>
+      <div class="login-perks">
+        <div class="login-perk"><div class="login-perk-dot">✓</div>Free delivery on orders over ₹499</div>
+        <div class="login-perk"><div class="login-perk-dot">✓</div>Exclusive member-only deals</div>
+        <div class="login-perk"><div class="login-perk-dot">✓</div>Track your orders in real-time</div>
+        <div class="login-perk"><div class="login-perk-dot">✓</div>Save favorite products</div>
+      </div>
+    </div>
+    <div class="login-right">
+      <h2 class="login-right-title">Sign in</h2>
+      <p class="login-right-sub">Don't have an account? <span onclick="showToast('Registration coming soon! 🌱')">Create one free</span></p>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" type="email" placeholder="you@example.com" id="login-email"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-input" type="password" placeholder="Enter your password" id="login-pw"/>
+      </div>
+      <div class="form-row">
+        <label class="form-check"><input type="checkbox" style="accent-color:var(--green-600)"/> Remember me</label>
+        <span class="form-forgot">Forgot password?</span>
+      </div>
+      <button class="btn-submit" onclick="handleLogin()">Sign In →</button>
+      <div class="divider"><div class="divider-line"></div><span class="divider-text">or continue with</span><div class="divider-line"></div></div>
+      <div class="social-btns">
+        <div class="social-btn" onclick="showToast('Google login coming soon!')">🔴 Google</div>
+        <div class="social-btn" onclick="showToast('Phone login coming soon!')">📱 Phone</div>
+      </div>
+      <div class="login-signup">New to HR Veg? <span onclick="showToast('Sign up coming soon! 🌱')">Create account →</span></div>
+    </div>
+  </div>
+</div>`;
+}
+
+function handleLogin(){
+  const email=document.getElementById('login-email')?.value;
+  const pw=document.getElementById('login-pw')?.value;
+  if(!email||!pw){showToast('Please fill in all fields ⚠️');return;}
+  if(pw.length<6){showToast('Password too short ⚠️');return;}
+  showToast('Welcome back to HR Veg Organic! 🌿');
+  setTimeout(()=>nav('home'),1200);
+}
+
+function CartPage(){
+  const items=state.cart;
+  const subtotal=cartTotal();
+  const delivery=subtotal>499?0:49;
+  const tax=Math.round(subtotal*0.05);
+  const total=subtotal+delivery+tax;
+  return `
+<div class="page-wrapper">
+  <div class="cart-page">
+    <h1 class="cart-page-title">My Cart 🛒</h1>
+    <p class="cart-page-sub">${cartCount()} items in your cart</p>
+    ${items.length===0?`
+    <div style="text-align:center;padding:4rem 1rem">
+      <div style="font-size:5rem;margin-bottom:1.5rem;opacity:.35">🛒</div>
+      <h2 style="color:var(--gray-600);margin-bottom:.75rem">Your cart is empty</h2>
+      <p style="color:var(--gray-400);margin-bottom:2rem">Looks like you haven't added anything yet. Let's change that!</p>
+      <button class="btn-primary" onclick="nav('home')">🌿 Start Shopping</button>
+    </div>
+    `:`
+    <div class="cart-layout">
+      <div>
+        <div class="cart-items-list">
+          ${items.map(item=>`
+          <div class="cart-item-row">
+            <div class="cir-img">${item.emoji}</div>
+            <div class="cir-info">
+              <div class="cir-name">${item.name}</div>
+              <div class="cir-cat">${item.category}</div>
+              <div class="cir-unit">${item.weight}</div>
+            </div>
+            <div class="cir-qty">
+              <div class="qty-control">
+                <div class="qty-btn" onclick="changeQty(${item.id},-1)">−</div>
+                <span class="qty-num">${item.qty}</span>
+                <div class="qty-btn" onclick="changeQty(${item.id},1)">+</div>
+              </div>
+            </div>
+            <div class="cir-price">
+              <div class="cir-total">₹${item.price*item.qty}</div>
+              <div class="cir-each">₹${item.price} each</div>
+              <div style="margin-top:.5rem;cursor:pointer;color:var(--red-500);font-size:.75rem;font-weight:600" onclick="removeFromCart(${item.id})">Remove</div>
+            </div>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div>
+        <div class="order-summary">
+          <div class="os-title">Order Summary</div>
+          <div class="os-row"><span>Subtotal (${cartCount()} items)</span><span>₹${subtotal}</span></div>
+          <div class="os-row"><span>Delivery</span><span>${delivery===0?'FREE':'₹'+delivery}</span></div>
+          <div class="os-row"><span>GST (5%)</span><span>₹${tax}</span></div>
+          <div class="os-row"><span>Discount</span><span style="color:var(--green-600)">-₹0</span></div>
+          <hr class="os-divider"/>
+          <div class="os-total-row">
+            <span class="os-total-label">Total</span>
+            <span class="os-total-val">₹${total}</span>
+          </div>
+          <div style="margin-bottom:1rem">
+            <div style="font-size:.8rem;font-weight:600;color:var(--gray-700);margin-bottom:.5rem">Delivery Type</div>
+            <div class="delivery-options">
+              <div class="delivery-opt ${state.selectedDelivery==='express'?'selected':''}" onclick="setDelivery('express')">
+                <input type="radio" name="delivery" ${state.selectedDelivery==='express'?'checked':''}/>
+                <div class="delivery-info">
+                  <div class="delivery-name">⚡ Express</div>
+                  <div class="delivery-time">30 mins · Today</div>
+                </div>
+                <div class="delivery-price">₹49</div>
+              </div>
+              <div class="delivery-opt ${state.selectedDelivery==='standard'?'selected':''}" onclick="setDelivery('standard')">
+                <input type="radio" name="delivery" ${state.selectedDelivery==='standard'?'checked':''}/>
+                <div class="delivery-info">
+                  <div class="delivery-name">🚚 Standard</div>
+                  <div class="delivery-time">2-3 hrs · Today</div>
+                </div>
+                <div class="delivery-price">FREE</div>
+              </div>
+            </div>
+          </div>
+          <div class="promo-wrap">
+            <input class="promo-input" placeholder="Promo code (ORGANIC)" id="promo-code"/>
+            <button class="promo-btn" onclick="showToast('Promo applied! 🎉')">Apply</button>
+          </div>
+          <button class="btn-checkout" onclick="showToast('Order placed successfully! Your organic veggies are on the way! 🥬🚀')">
+            🛒 Place Order · ₹${total}
+          </button>
+          <div style="display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:.875rem;font-size:.75rem;color:var(--gray-400)">
+            🔒 Secure & Encrypted Payment
+          </div>
+        </div>
+      </div>
+    </div>`}
+  </div>
+</div>`;
+}
+
+function setDelivery(type){state.selectedDelivery=type;render()}
+
+function Toast(){
+  return `<div class="toast ${state.showToast?'show':''}">✅ ${state.toastMsg}</div>`;
+}
+
+// ============ RENDER ============
+function getPageContent(){
+  switch(state.page){
+    case 'home': return `<div class="page-wrapper">${HomePage()}</div>`;
+    case 'about': return `<div class="page-wrapper">${AboutPage()}</div>`;
+    case 'dashboard': return `<div class="page-wrapper">${DashboardPage()}</div>`;
+    case 'login': return `<div class="page-wrapper">${LoginPage()}</div>`;
+    case 'cart': return CartPage();
+    default: return `<div class="page-wrapper">${HomePage()}</div>`;
+  }
+}
+
+function render(){
+  document.getElementById('app').innerHTML=
+    Navbar()+CartDrawer()+getPageContent()+Footer()+Toast();
+}
+
+render();
+</script>
+</body>
+</html>
